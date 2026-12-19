@@ -2,7 +2,7 @@
 
 An interactive, single-page portfolio translating my background in **healthcare operations, psychology, EHR/CRM workflows, and Tier 3 technical support** into patient-centered UX research, workflow friction audits, and ethical service design.
 
-**Live Portfolio:** `https://<your-username>.github.io/<your-repo-name>/`
+**Live Portfolio:** `https://adgilliam94.github.io/UXR-Portfolio/`
 
 ---
 

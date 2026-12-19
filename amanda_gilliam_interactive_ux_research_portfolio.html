@@ -1,0 +1,1134 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Amanda Gilliam — Applied Researcher &amp; Workflow Specialist</title>
+  <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            teal: {
+              50: '#f0fdfa',
+              100: '#ccfbf1',
+              200: '#99f6e4',
+              600: '#0d9488',
+              700: '#0f766e',
+              800: '#115e59',
+              900: '#134e4a',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Subtle custom transitions & scrollbar polish */
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+    }
+    h1, h2, h3, .font-display {
+      font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+    }
+    .modal-backdrop {
+      backdrop-filter: blur(4px);
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-in {
+      animation: fadeIn 0.25s ease-out forwards;
+    }
+    /* Hide scrollbar cleanly for horizontal pill rows on mobile */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="bg-[#F8FAFC] text-[#0F172A] dark:bg-slate-950 dark:text-slate-100 transition-colors duration-200 antialiased">
+
+  <!-- =========================================================
+       STICKY TOP NAVIGATION BAR
+  ========================================================== -->
+  <header class="sticky top-0 z-40 bg-white/85 dark:bg-slate-900/85 backdrop-blur-md border-b border-slate-200/80 dark:border-slate-800">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <a href="#overview" class="flex items-center gap-2.5 group shrink-0">
+        <span class="w-8 h-8 rounded-lg bg-teal-700 text-white flex items-center justify-center font-display font-bold text-sm shadow-sm group-hover:bg-teal-600 transition-colors">
+          AG
+        </span>
+        <span class="font-display font-bold text-slate-900 dark:text-white text-sm sm:text-base tracking-tight">
+          Amanda Gilliam
+        </span>
+      </a>
+
+      <!-- Desktop Navigation Links -->
+      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600 dark:text-slate-300" aria-label="Primary navigation">
+        <a href="#overview" class="hover:text-teal-700 dark:hover:text-teal-400 transition-colors">Overview</a>
+        <a href="#alignment" class="hover:text-teal-700 dark:hover:text-teal-400 transition-colors">Alignment</a>
+        <a href="#case-studies" class="hover:text-teal-700 dark:hover:text-teal-400 transition-colors">Case Studies</a>
+        <a href="#toolkit" class="hover:text-teal-700 dark:hover:text-teal-400 transition-colors">Toolkit</a>
+        <a href="#about-contact" class="hover:text-teal-700 dark:hover:text-teal-400 transition-colors">About &amp; Contact</a>
+      </nav>
+
+      <!-- Actions: Dark Mode Toggle & Mobile Menu Button -->
+      <div class="flex items-center gap-2">
+        <button id="themeToggle" type="button" aria-label="Toggle dark mode"
+          class="p-2 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+          <!-- Sun icon (shown in dark mode) -->
+          <svg id="sunIcon" class="w-4 h-4 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/>
+          </svg>
+          <!-- Moon icon (shown in light mode) -->
+          <svg id="moonIcon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/>
+          </svg>
+        </button>
+
+        <button id="mobileMenuBtn" type="button" aria-label="Open navigation menu"
+          class="md:hidden p-2 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobileMenu" class="hidden md:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-4 py-3 space-y-2 text-sm font-medium">
+      <a href="#overview" class="block py-2 px-3 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800">Overview</a>
+      <a href="#alignment" class="block py-2 px-3 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800">Alignment</a>
+      <a href="#case-studies" class="block py-2 px-3 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800">Case Studies</a>
+      <a href="#toolkit" class="block py-2 px-3 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800">Toolkit</a>
+      <a href="#about-contact" class="block py-2 px-3 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800">About &amp; Contact</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- =========================================================
+         1. HERO SECTION
+    ========================================================== -->
+    <section id="overview" class="relative overflow-hidden py-16 sm:py-24">
+      <!-- Calm decorative radial glow -->
+      <div class="pointer-events-none absolute -top-24 right-0 w-96 h-96 rounded-full bg-teal-100/60 dark:bg-teal-900/20 blur-3xl"></div>
+      <div class="pointer-events-none absolute bottom-0 -left-24 w-80 h-80 rounded-full bg-indigo-100/40 dark:bg-indigo-950/30 blur-3xl"></div>
+
+      <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-teal-50 dark:bg-teal-900/30 border border-teal-200/80 dark:border-teal-800 text-teal-800 dark:text-teal-300 text-xs font-semibold mb-6">
+            <span class="w-2 h-2 rounded-full bg-teal-600 animate-pulse"></span>
+            Targeted Portfolio &bull; Junior UX Researcher @ Bask Health
+          </div>
+
+          <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-[1.1]">
+            Amanda Gilliam
+          </h1>
+          <p class="mt-3 text-lg sm:text-xl font-semibold text-teal-700 dark:text-teal-400">
+            Applied Researcher &amp; Workflow Specialist
+          </p>
+          <p class="mt-5 text-base sm:text-lg text-[#475569] dark:text-slate-300 leading-relaxed max-w-2xl">
+            Translating 6 years of healthcare operations, EHR/CRM systems, and Tier 3 technical support into patient-centered UX insights, friction audits, and ethical service design.
+          </p>
+
+          <!-- CTA Buttons -->
+          <div class="mt-8 flex flex-wrap items-center gap-3">
+            <a href="#case-studies"
+              class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-teal-700 hover:bg-teal-600 text-white font-semibold text-sm shadow-sm transition-all">
+              Explore Case Studies
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+              </svg>
+            </a>
+            <button id="copySummaryBtn" type="button"
+              class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:border-teal-600 dark:hover:border-teal-500 text-slate-800 dark:text-slate-100 font-semibold text-sm shadow-sm transition-all">
+              <svg class="w-4 h-4 text-teal-700 dark:text-teal-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/>
+              </svg>
+              Copy Contact Summary
+            </button>
+          </div>
+
+          <!-- Quick Stat Strip -->
+          <div class="mt-12 grid grid-cols-2 sm:grid-cols-4 gap-3">
+            <div class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-xl px-4 py-3.5 shadow-sm">
+              <p class="font-display font-bold text-slate-900 dark:text-white text-sm sm:text-base">6+ Yrs</p>
+              <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Healthcare Ops</p>
+            </div>
+            <div class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-xl px-4 py-3.5 shadow-sm">
+              <p class="font-display font-bold text-slate-900 dark:text-white text-sm sm:text-base">10+ Yrs</p>
+              <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Combined Experience</p>
+            </div>
+            <div class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-xl px-4 py-3.5 shadow-sm">
+              <p class="font-display font-bold text-slate-900 dark:text-white text-sm sm:text-base">Epic &amp; Cerner</p>
+              <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">EHR Workflows</p>
+            </div>
+            <div class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-xl px-4 py-3.5 shadow-sm">
+              <p class="font-display font-bold text-slate-900 dark:text-white text-sm sm:text-base">B.S. Psychology</p>
+              <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Capstone Research</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         2. BASK HEALTH ROLE ALIGNMENT MATRIX (Interactive Tabs)
+    ========================================================== -->
+    <section id="alignment" class="py-16 bg-white dark:bg-slate-900/50 border-y border-slate-200/70 dark:border-slate-800">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-2xl mb-8">
+          <p class="text-xs font-bold uppercase tracking-wider text-teal-700 dark:text-teal-400 mb-2">Role Alignment</p>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">
+            How My Background Maps to Bask Health
+          </h2>
+          <p class="mt-2 text-sm sm:text-base text-[#475569] dark:text-slate-300">
+            Select a core Junior UX Researcher competency below to see the direct operational and academic evidence behind it.
+          </p>
+        </div>
+
+        <!-- Tab Buttons -->
+        <div id="alignmentTabs" class="flex gap-2 overflow-x-auto no-scrollbar pb-2 mb-6" role="tablist" aria-label="Bask Health competency alignment">
+          <button role="tab" aria-selected="true" data-tab="onboarding"
+            class="alignment-tab shrink-0 px-4 py-2.5 rounded-xl text-sm font-semibold transition-all bg-teal-700 text-white shadow-sm">
+            Patient Onboarding &amp; Intake Ethics
+          </button>
+          <button role="tab" aria-selected="false" data-tab="friction"
+            class="alignment-tab shrink-0 px-4 py-2.5 rounded-xl text-sm font-semibold transition-all bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700">
+            Workflow Friction &amp; Escalations
+          </button>
+          <button role="tab" aria-selected="false" data-tab="enablement"
+            class="alignment-tab shrink-0 px-4 py-2.5 rounded-xl text-sm font-semibold transition-all bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700">
+            Training &amp; Self-Serve Enablement
+          </button>
+          <button role="tab" aria-selected="false" data-tab="synthesis"
+            class="alignment-tab shrink-0 px-4 py-2.5 rounded-xl text-sm font-semibold transition-all bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700">
+            Structured Note-Taking &amp; Synthesis
+          </button>
+        </div>
+
+        <!-- Tab Content Panel -->
+        <div id="alignmentPanel" class="bg-[#F8FAFC] dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 sm:p-8 shadow-sm animate-fade-in">
+          <!-- Dynamically populated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         3. INTERACTIVE CASE STUDIES SECTION
+    ========================================================== -->
+    <section id="case-studies" class="py-16 sm:py-20">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+          <div class="max-w-2xl">
+            <p class="text-xs font-bold uppercase tracking-wider text-teal-700 dark:text-teal-400 mb-2">Case Studies</p>
+            <h2 class="font-display text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">
+              Selected Applied Research &amp; Audits
+            </h2>
+            <p class="mt-2 text-sm sm:text-base text-[#475569] dark:text-slate-300">
+              Filter by focus area or open any card for full findings, anonymized artifacts, and next-step primary UXR plans.
+            </p>
+          </div>
+
+          <!-- Filter Pills -->
+          <div id="caseFilterBar" class="flex flex-wrap gap-2">
+            <button data-filter="all" class="case-filter px-3.5 py-1.5 rounded-full text-xs font-semibold bg-teal-700 text-white shadow-sm transition-all">
+              All
+            </button>
+            <button data-filter="research" class="case-filter px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:border-teal-600 transition-all">
+              Research &amp; Ethics
+            </button>
+            <button data-filter="workflow" class="case-filter px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:border-teal-600 transition-all">
+              Workflow &amp; Usability
+            </button>
+            <button data-filter="handoffs" class="case-filter px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:border-teal-600 transition-all">
+              Service Handoffs
+            </button>
+          </div>
+        </div>
+
+        <!-- Case Study Cards Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <!-- Card 1 -->
+          <article data-category="research" class="case-card group bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-6 shadow-sm hover:shadow-md hover:border-teal-600/50 dark:hover:border-teal-500/50 transition-all flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-4">
+                <span class="px-2.5 py-1 rounded-full bg-teal-50 dark:bg-teal-900/30 text-teal-800 dark:text-teal-300 text-xs font-semibold">
+                  Research &amp; Ethics
+                </span>
+                <span class="text-xs text-slate-400 font-medium">Case 01</span>
+              </div>
+              <h3 class="font-display text-lg font-bold text-slate-900 dark:text-white group-hover:text-teal-700 dark:group-hover:text-teal-400 transition-colors">
+                Low-Barrier Care &amp; Intake Ethics
+              </h3>
+              <p class="mt-1.5 text-xs font-medium text-slate-500 dark:text-slate-400">
+                UK HealthCare + Psychology Capstone
+              </p>
+              <p class="mt-3 text-sm text-[#475569] dark:text-slate-300 leading-relaxed">
+                Synthesized 5 peer-reviewed studies and SDOH screenings to expose onboarding coercion risks, youth/rural disparities, and consent safeguards.
+              </p>
+              <div class="mt-4 flex flex-wrap gap-1.5">
+                <span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-[11px] font-medium">PRISMA Review</span>
+                <span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-[11px] font-medium">BRFSS &amp; NSCH</span>
+                <span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-[11px] font-medium">Consent Ethics</span>
+              </div>
+            </div>
+            <button type="button" data-open-modal="case1"
+              class="mt-6 w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 hover:bg-teal-700 hover:text-white dark:hover:bg-teal-700 text-slate-800 dark:text-slate-100 font-semibold text-sm border border-slate-200 dark:border-slate-700 transition-all">
+              Read Full Case Study
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
+              </svg>
+            </button>
+          </article>
+
+          <!-- Card 2 -->
+          <article data-category="workflow" class="case-card group bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-6 shadow-sm hover:shadow-md hover:border-teal-600/50 dark:hover:border-teal-500/50 transition-all flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-4">
+                <span class="px-2.5 py-1 rounded-full bg-indigo-50 dark:bg-indigo-900/30 text-indigo-800 dark:text-indigo-300 text-xs font-semibold">
+                  Workflow &amp; Usability
+                </span>
+                <span class="text-xs text-slate-400 font-medium">Case 02</span>
+              </div>
+              <h3 class="font-display text-lg font-bold text-slate-900 dark:text-white group-hover:text-teal-700 dark:group-hover:text-teal-400 transition-colors">
+                Workflow Friction, Escalations &amp; Enablement
+              </h3>
+              <p class="mt-1.5 text-xs font-medium text-slate-500 dark:text-slate-400">
+                UK HealthCare + AT&amp;T + Givens Estates
+              </p>
+              <p class="mt-3 text-sm text-[#475569] dark:text-slate-300 leading-relaxed">
+                Turned recurring EHR and Tier 3 device escalations into structured IT defect logs, Cerner staff training, and self-serve Excel guides.
+              </p>
+              <div class="mt-4 flex flex-wrap gap-1.5">
+                <span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-[11px] font-medium">Friction Log</span>
+                <span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-[11px] font-medium">Epic / Cerner</span>
+                <span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-[11px] font-medium">Tier 3 Support</span>
+              </div>
+            </div>
+            <button type="button" data-open-modal="case2"
+              class="mt-6 w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 hover:bg-teal-700 hover:text-white dark:hover:bg-teal-700 text-slate-800 dark:text-slate-100 font-semibold text-sm border border-slate-200 dark:border-slate-700 transition-all">
+              Read &amp; Filter Friction Log
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
+              </svg>
+            </button>
+          </article>
+
+          <!-- Card 3 -->
+          <article data-category="handoffs" class="case-card group bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-6 shadow-sm hover:shadow-md hover:border-teal-600/50 dark:hover:border-teal-500/50 transition-all flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-4">
+                <span class="px-2.5 py-1 rounded-full bg-emerald-50 dark:bg-emerald-900/30 text-emerald-800 dark:text-emerald-300 text-xs font-semibold">
+                  Service Handoffs
+                </span>
+                <span class="text-xs text-slate-400 font-medium">Case 03</span>
+              </div>
+              <h3 class="font-display text-lg font-bold text-slate-900 dark:text-white group-hover:text-teal-700 dark:group-hover:text-teal-400 transition-colors">
+                Multi-Stakeholder Handoffs &amp; Case Synthesis
+              </h3>
+              <p class="mt-1.5 text-xs font-medium text-slate-500 dark:text-slate-400">
+                Percepta (JLR &amp; Pew Research) + Ramey Estep
+              </p>
+              <p class="mt-3 text-sm text-[#475569] dark:text-slate-300 leading-relaxed">
+                Mapped end-to-end case continuity across CRM tools and shift logs to prevent context loss and keep sensitive communications accurate.
+              </p>
+              <div class="mt-4 flex flex-wrap gap-1.5">
+                <span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-[11px] font-medium">CRM Workflows</span>
+                <span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-[11px] font-medium">Shift Continuity</span>
+                <span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-[11px] font-medium">4-Stage Stepper</span>
+              </div>
+            </div>
+            <button type="button" data-open-modal="case3"
+              class="mt-6 w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 hover:bg-teal-700 hover:text-white dark:hover:bg-teal-700 text-slate-800 dark:text-slate-100 font-semibold text-sm border border-slate-200 dark:border-slate-700 transition-all">
+              View Interactive Flow
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
+              </svg>
+            </button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         4. TECHNICAL & RESEARCH TOOLKIT
+    ========================================================== -->
+    <section id="toolkit" class="py-16 bg-white dark:bg-slate-900/50 border-y border-slate-200/70 dark:border-slate-800">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+          <div class="max-w-2xl">
+            <p class="text-xs font-bold uppercase tracking-wider text-teal-700 dark:text-teal-400 mb-2">Toolkit</p>
+            <h2 class="font-display text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">
+              Technical &amp; Research Toolkit
+            </h2>
+            <p class="mt-2 text-sm sm:text-base text-[#475569] dark:text-slate-300">
+              Fluency across clinical EHR platforms, enterprise CRMs, spreadsheet analysis, and structured research methods.
+            </p>
+          </div>
+
+          <div id="toolkitFilterBar" class="flex flex-wrap gap-2">
+            <button data-tk="all" class="tk-filter px-3 py-1.5 rounded-full text-xs font-semibold bg-teal-700 text-white shadow-sm transition-all">All</button>
+            <button data-tk="healthcare" class="tk-filter px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 transition-all">Healthcare Systems</button>
+            <button data-tk="crm" class="tk-filter px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 transition-all">CRM &amp; Enterprise</button>
+            <button data-tk="data" class="tk-filter px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 transition-all">Data &amp; Docs</button>
+            <button data-tk="research" class="tk-filter px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 transition-all">Research Methods</button>
+          </div>
+        </div>
+
+        <div id="toolkitGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <!-- Healthcare Systems -->
+          <div data-tk-group="healthcare" class="tk-card bg-[#F8FAFC] dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5">
+            <h3 class="font-display text-sm font-bold text-slate-900 dark:text-white mb-3 flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-teal-600"></span>
+              Healthcare Systems
+            </h3>
+            <ul class="space-y-2 text-sm text-[#475569] dark:text-slate-300">
+              <li class="flex items-center gap-2"><span class="text-teal-600">&#8226;</span> Epic EHR &amp; Flow Sheets</li>
+              <li class="flex items-center gap-2"><span class="text-teal-600">&#8226;</span> Cerner EHR Workflows</li>
+              <li class="flex items-center gap-2"><span class="text-teal-600">&#8226;</span> MyChart Patient Portal</li>
+              <li class="flex items-center gap-2"><span class="text-teal-600">&#8226;</span> HIPAA-Grade Privacy</li>
+            </ul>
+          </div>
+
+          <!-- CRM & Enterprise -->
+          <div data-tk-group="crm" class="tk-card bg-[#F8FAFC] dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5">
+            <h3 class="font-display text-sm font-bold text-slate-900 dark:text-white mb-3 flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-indigo-500"></span>
+              CRM &amp; Enterprise
+            </h3>
+            <ul class="space-y-2 text-sm text-[#475569] dark:text-slate-300">
+              <li class="flex items-center gap-2"><span class="text-indigo-500">&#8226;</span> Salesforce &amp; Service Cloud</li>
+              <li class="flex items-center gap-2"><span class="text-indigo-500">&#8226;</span> Oracle &amp; Einstein</li>
+              <li class="flex items-center gap-2"><span class="text-indigo-500">&#8226;</span> MuleSoft Integrations</li>
+              <li class="flex items-center gap-2"><span class="text-indigo-500">&#8226;</span> Jacada &amp; Selligent</li>
+            </ul>
+          </div>
+
+          <!-- Data & Docs -->
+          <div data-tk-group="data" class="tk-card bg-[#F8FAFC] dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5">
+            <h3 class="font-display text-sm font-bold text-slate-900 dark:text-white mb-3 flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-sky-500"></span>
+              Data &amp; Productivity
+            </h3>
+            <ul class="space-y-2 text-sm text-[#475569] dark:text-slate-300">
+              <li class="flex items-center gap-2"><span class="text-sky-500">&#8226;</span> Excel PivotTables &amp; Formulas</li>
+              <li class="flex items-center gap-2"><span class="text-sky-500">&#8226;</span> Tracking &amp; Reconciliation</li>
+              <li class="flex items-center gap-2"><span class="text-sky-500">&#8226;</span> Microsoft Word &amp; Guides</li>
+              <li class="flex items-center gap-2"><span class="text-sky-500">&#8226;</span> Teams &amp; Slack Collaboration</li>
+            </ul>
+          </div>
+
+          <!-- Research Methods -->
+          <div data-tk-group="research" class="tk-card bg-[#F8FAFC] dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5">
+            <h3 class="font-display text-sm font-bold text-slate-900 dark:text-white mb-3 flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+              Research &amp; UX Methods
+            </h3>
+            <ul class="space-y-2 text-sm text-[#475569] dark:text-slate-300">
+              <li class="flex items-center gap-2"><span class="text-emerald-500">&#8226;</span> Desk &amp; Secondary Research</li>
+              <li class="flex items-center gap-2"><span class="text-emerald-500">&#8226;</span> Boolean Search &amp; Synthesis</li>
+              <li class="flex items-center gap-2"><span class="text-emerald-500">&#8226;</span> SDOH, Consent &amp; Equity Audits</li>
+              <li class="flex items-center gap-2"><span class="text-emerald-500">&#8226;</span> Note-Taking &amp; Friction Logs</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         5. EXPERIENCE TIMELINE & ABOUT / CONTACT
+    ========================================================== -->
+    <section id="about-contact" class="py-16 sm:py-20">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+          <!-- Experience Accordion -->
+          <div class="lg:col-span-7">
+            <p class="text-xs font-bold uppercase tracking-wider text-teal-700 dark:text-teal-400 mb-2">Experience Timeline</p>
+            <h2 class="font-display text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white mb-6">
+              Career Highlights
+            </h2>
+
+            <div class="space-y-3" id="experienceAccordion">
+              <!-- Item 1 -->
+              <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden">
+                <button type="button" class="accordion-btn w-full px-5 py-4 text-left flex items-center justify-between gap-4 hover:bg-slate-50 dark:hover:bg-slate-800/60 transition-colors">
+                  <div>
+                    <p class="font-display font-bold text-slate-900 dark:text-white text-sm sm:text-base">UK HealthCare — Community Health Coordinator</p>
+                    <p class="text-xs text-teal-700 dark:text-teal-400 font-medium mt-0.5">February 2025 – Present</p>
+                  </div>
+                  <svg class="accordion-icon w-4 h-4 text-slate-400 shrink-0 transition-transform rotate-180" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+                  </svg>
+                </button>
+                <div class="accordion-body px-5 pb-4 text-sm text-[#475569] dark:text-slate-300 border-t border-slate-100 dark:border-slate-800 pt-3">
+                  <ul class="space-y-1.5 list-disc pl-4">
+                    <li>Coordinate patient navigation, SDOH screenings, and referral queues across clinics using Epic EHR.</li>
+                    <li>Track operational data using Excel PivotTables, formulas, and shared departmental reference guides.</li>
+                    <li>Identify recurring system errors and workflow bottlenecks, filing IT tickets and coaching colleagues on Epic workflows.</li>
+                  </ul>
+                </div>
+              </div>
+
+              <!-- Item 2 -->
+              <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden">
+                <button type="button" class="accordion-btn w-full px-5 py-4 text-left flex items-center justify-between gap-4 hover:bg-slate-50 dark:hover:bg-slate-800/60 transition-colors">
+                  <div>
+                    <p class="font-display font-bold text-slate-900 dark:text-white text-sm sm:text-base">Givens Estates Health Care Center — CNA / CMA</p>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 font-medium mt-0.5">2021 – 2025</p>
+                  </div>
+                  <svg class="accordion-icon w-4 h-4 text-slate-400 shrink-0 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+                  </svg>
+                </button>
+                <div class="accordion-body hidden px-5 pb-4 text-sm text-[#475569] dark:text-slate-300 border-t border-slate-100 dark:border-slate-800 pt-3">
+                  <ul class="space-y-1.5 list-disc pl-4">
+                    <li>Used Cerner EHR for registration, patient rooming, clinical documentation, and routine record maintenance.</li>
+                    <li>Trained dozens of staff members on standardized Cerner workflows while protecting patient confidentiality.</li>
+                  </ul>
+                </div>
+              </div>
+
+              <!-- Item 3 -->
+              <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden">
+                <button type="button" class="accordion-btn w-full px-5 py-4 text-left flex items-center justify-between gap-4 hover:bg-slate-50 dark:hover:bg-slate-800/60 transition-colors">
+                  <div>
+                    <p class="font-display font-bold text-slate-900 dark:text-white text-sm sm:text-base">Percepta (Jaguar Land Rover) — Case Manager</p>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 font-medium mt-0.5">2020 – 2021</p>
+                  </div>
+                  <svg class="accordion-icon w-4 h-4 text-slate-400 shrink-0 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+                  </svg>
+                </button>
+                <div class="accordion-body hidden px-5 pb-4 text-sm text-[#475569] dark:text-slate-300 border-t border-slate-100 dark:border-slate-800 pt-3">
+                  <ul class="space-y-1.5 list-disc pl-4">
+                    <li>Managed customer cases from intake through resolution across enterprise CRM systems and internal teams.</li>
+                    <li>Maintained thorough case notes to ensure seamless cross-department handoffs.</li>
+                  </ul>
+                </div>
+              </div>
+
+              <!-- Item 4 -->
+              <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden">
+                <button type="button" class="accordion-btn w-full px-5 py-4 text-left flex items-center justify-between gap-4 hover:bg-slate-50 dark:hover:bg-slate-800/60 transition-colors">
+                  <div>
+                    <p class="font-display font-bold text-slate-900 dark:text-white text-sm sm:text-base">Ramey Estep — Youth Support Specialist</p>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 font-medium mt-0.5">2019 – 2020</p>
+                  </div>
+                  <svg class="accordion-icon w-4 h-4 text-slate-400 shrink-0 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+                  </svg>
+                </button>
+                <div class="accordion-body hidden px-5 pb-4 text-sm text-[#475569] dark:text-slate-300 border-t border-slate-100 dark:border-slate-800 pt-3">
+                  <ul class="space-y-1.5 list-disc pl-4">
+                    <li>Documented structured behavioral observations and incident reports for shift-to-shift continuity in residential care.</li>
+                  </ul>
+                </div>
+              </div>
+
+              <!-- Item 5 -->
+              <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden">
+                <button type="button" class="accordion-btn w-full px-5 py-4 text-left flex items-center justify-between gap-4 hover:bg-slate-50 dark:hover:bg-slate-800/60 transition-colors">
+                  <div>
+                    <p class="font-display font-bold text-slate-900 dark:text-white text-sm sm:text-base">Percepta (Pew Research Center) — Marketing / Support</p>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 font-medium mt-0.5">2016</p>
+                  </div>
+                  <svg class="accordion-icon w-4 h-4 text-slate-400 shrink-0 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+                  </svg>
+                </button>
+                <div class="accordion-body hidden px-5 pb-4 text-sm text-[#475569] dark:text-slate-300 border-t border-slate-100 dark:border-slate-800 pt-3">
+                  <ul class="space-y-1.5 list-disc pl-4">
+                    <li>Supported customer-facing communications for a research-focused account, maintaining accuracy and confidentiality.</li>
+                  </ul>
+                </div>
+              </div>
+
+              <!-- Item 6 -->
+              <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden">
+                <button type="button" class="accordion-btn w-full px-5 py-4 text-left flex items-center justify-between gap-4 hover:bg-slate-50 dark:hover:bg-slate-800/60 transition-colors">
+                  <div>
+                    <p class="font-display font-bold text-slate-900 dark:text-white text-sm sm:text-base">AT&amp;T — Advanced Technical Support Specialist (Tier 3)</p>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 font-medium mt-0.5">2015</p>
+                  </div>
+                  <svg class="accordion-icon w-4 h-4 text-slate-400 shrink-0 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+                  </svg>
+                </button>
+                <div class="accordion-body hidden px-5 pb-4 text-sm text-[#475569] dark:text-slate-300 border-t border-slate-100 dark:border-slate-800 pt-3">
+                  <ul class="space-y-1.5 list-disc pl-4">
+                    <li>Diagnosed complex Android device issues, translated root causes into plain language, and logged clear outcomes.</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- About & Contact Card -->
+          <div class="lg:col-span-5">
+            <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 sm:p-8 shadow-sm sticky top-24">
+              <p class="text-xs font-bold uppercase tracking-wider text-teal-700 dark:text-teal-400 mb-2">About &amp; Contact</p>
+              <h2 class="font-display text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">
+                Ready to Contribute to Bask Health
+              </h2>
+              <p class="mt-3 text-sm text-[#475569] dark:text-slate-300 leading-relaxed">
+                I bring a rare mix of clinical empathy, operational systems literacy, and rigorous behavioral-science training. Whether auditing a patient onboarding questionnaire or structuring notes for an engineering sprint, I focus on clarity, ethics, and actionable outcomes.
+              </p>
+
+              <div class="mt-6 space-y-3 border-t border-slate-100 dark:border-slate-800 pt-5 text-sm">
+                <div class="flex items-center gap-3 text-slate-700 dark:text-slate-300">
+                  <span class="w-8 h-8 rounded-lg bg-teal-50 dark:bg-teal-900/30 text-teal-700 dark:text-teal-400 flex items-center justify-center shrink-0">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+                    </svg>
+                  </span>
+                  <span>Kentucky, USA (Open to Remote)</span>
+                </div>
+                <div class="flex items-center gap-3 text-slate-700 dark:text-slate-300">
+                  <span class="w-8 h-8 rounded-lg bg-teal-50 dark:bg-teal-900/30 text-teal-700 dark:text-teal-400 flex items-center justify-center shrink-0">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l9-5-9-5-9 5 9 5z"/>
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z"/>
+                    </svg>
+                  </span>
+                  <span>B.S. in Psychology &bull; Capstone Completed</span>
+                </div>
+              </div>
+
+              <div class="mt-6 flex flex-col gap-2.5">
+                <button id="copySummaryBtn2" type="button"
+                  class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-teal-700 hover:bg-teal-600 text-white font-semibold text-sm shadow-sm transition-all">
+                  Copy Intro Blurb for Hiring Team
+                </button>
+                <a href="#case-studies"
+                  class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 hover:border-teal-600 text-slate-700 dark:text-slate-200 font-semibold text-sm transition-all">
+                  Review Case Studies
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================
+       FOOTER
+  ========================================================== -->
+  <footer class="border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 py-8">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500 dark:text-slate-400">
+      <p>
+        <strong class="text-slate-700 dark:text-slate-200">Amanda Gilliam</strong> &mdash; Applied UX Research Portfolio
+      </p>
+      <p class="text-center sm:text-right">
+        All case studies and examples are anonymized with zero PHI or proprietary data.
+      </p>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       CASE STUDY MODAL (DYNAMIC CONTENT)
+  ========================================================== -->
+  <div id="caseModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6">
+    <div id="modalBackdrop" class="modal-backdrop absolute inset-0 bg-slate-950/60"></div>
+    <div class="relative bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-2xl max-w-4xl w-full max-h-[88vh] flex flex-col overflow-hidden animate-fade-in">
+      <!-- Modal Header -->
+      <div class="flex items-start justify-between gap-4 px-6 py-5 border-b border-slate-200 dark:border-slate-800">
+        <div>
+          <p id="modalEyebrow" class="text-xs font-bold uppercase tracking-wider text-teal-700 dark:text-teal-400 mb-1"></p>
+          <h3 id="modalTitle" class="font-display text-xl sm:text-2xl font-bold text-slate-900 dark:text-white"></h3>
+          <p id="modalSubtitle" class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1"></p>
+        </div>
+        <button id="closeModalBtn" type="button" aria-label="Close case study"
+          class="p-2 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Modal Scrollable Body -->
+      <div id="modalBody" class="p-6 overflow-y-auto space-y-6 text-sm text-[#475569] dark:text-slate-300 leading-relaxed">
+        <!-- Populated dynamically -->
+      </div>
+
+      <!-- Modal Footer -->
+      <div class="px-6 py-4 border-t border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/80 flex items-center justify-between gap-4">
+        <span class="text-xs text-slate-500 dark:text-slate-400">Anonymized &amp; PHI-Free Artifact</span>
+        <button id="closeModalFooterBtn" type="button"
+          class="px-4 py-2 rounded-lg bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-xs font-semibold hover:opacity-90 transition-opacity">
+          Close
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       TOAST NOTIFICATION
+  ========================================================== -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2.5 px-4 py-3 rounded-xl bg-slate-900 dark:bg-teal-700 text-white text-sm font-medium shadow-lg">
+    <svg class="w-4 h-4 text-teal-400 dark:text-white shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+    </svg>
+    <span id="toastMsg">Copied to clipboard!</span>
+  </div>
+
+  <!-- =========================================================
+       JAVASCRIPT INTERACTIVITY
+  ========================================================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* ---------- 1. THEME TOGGLE ---------- */
+      const htmlEl = document.documentElement;
+      const themeToggle = document.getElementById('themeToggle');
+      const sunIcon = document.getElementById('sunIcon');
+      const moonIcon = document.getElementById('moonIcon');
+
+      function syncThemeIcons() {
+        const isDark = htmlEl.classList.contains('dark');
+        sunIcon.classList.toggle('hidden', !isDark);
+        moonIcon.classList.toggle('hidden', isDark);
+      }
+
+      if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        htmlEl.classList.add('dark');
+      }
+      syncThemeIcons();
+
+      themeToggle.addEventListener('click', () => {
+        htmlEl.classList.toggle('dark');
+        syncThemeIcons();
+      });
+
+      /* ---------- 2. MOBILE MENU ---------- */
+      const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+      const mobileMenu = document.getElementById('mobileMenu');
+      mobileMenuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+      mobileMenu.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+      });
+
+      /* ---------- 3. TOAST + COPY SUMMARY ---------- */
+      const toast = document.getElementById('toast');
+      const toastMsg = document.getElementById('toastMsg');
+      let toastTimer = null;
+
+      function showToast(message) {
+        toastMsg.textContent = message;
+        toast.classList.remove('hidden');
+        toast.classList.add('flex');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toast.classList.add('hidden');
+          toast.classList.remove('flex');
+        }, 2800);
+      }
+
+      const introBlurb =
+        'Amanda Gilliam — Applied Researcher & Workflow Specialist (6 yrs healthcare ops, 10+ yrs combined support/ops). Experienced with Epic & Cerner EHRs, Salesforce/Service Cloud, Excel PivotTables, SDOH screening, Tier 3 troubleshooting, and psychology research synthesis. Applying for Junior UX Researcher at Bask Health.';
+
+      function copyToClipboard(text) {
+        const textarea = document.createElement('textarea');
+        textarea.value = text;
+        textarea.style.position = 'fixed';
+        textarea.style.opacity = '0';
+        document.body.appendChild(textarea);
+        textarea.select();
+        try {
+          document.execCommand('copy');
+          showToast('Contact summary copied to clipboard!');
+        } catch (err) {
+          showToast('Could not copy automatically — please select text manually.');
+        } finally {
+          document.body.removeChild(textarea);
+        }
+      }
+
+      document.getElementById('copySummaryBtn').addEventListener('click', () => copyToClipboard(introBlurb));
+      document.getElementById('copySummaryBtn2').addEventListener('click', () => copyToClipboard(introBlurb));
+
+      /* ---------- 4. BASK HEALTH ALIGNMENT TABS ---------- */
+      const alignmentData = {
+        onboarding: {
+          tag: 'Research & Ethics',
+          title: 'Patient Onboarding & Intake Ethics',
+          source: 'Psychology Capstone + UK HealthCare SDOH Screenings',
+          summary: 'Understanding where patients hesitate, feel coerced, or drop off during high-stakes intake and clinical questionnaires.',
+          bullets: [
+            'Synthesized 5 peer-reviewed studies (PRISMA systematic review, Illinois BRFSS 2020–2022, 2022 NSCH) using 5 Boolean search strings.',
+            'Conducts real-world Social Determinants of Health (SDOH) screenings in Epic while protecting HIPAA-grade privacy.',
+            'Identified perceived coercion risks when clinical opt-ins feel tied to essential services—directly applicable to telehealth consent clarity.'
+          ]
+        },
+        friction: {
+          tag: 'Workflow & Usability',
+          title: 'Workflow Friction & Escalations',
+          source: 'UK HealthCare Epic IT Tickets + AT&T Tier 3 Android Support',
+          summary: 'Translating recurring technical failures and queue bottlenecks into clear, reproducible defect logs for product and IT teams.',
+          bullets: [
+            'Monitors Epic referral queues, flags recurring system errors, and submits structured technical support tickets for investigation.',
+            'Diagnosed complex mobile/Android issues at AT&T Tier 3, documenting root causes in plain language for non-technical users.',
+            'Separates copy/guidance gaps from true system bugs so teams prioritize the right fix first.'
+          ]
+        },
+        enablement: {
+          tag: 'Operational UX',
+          title: 'Training & Self-Serve Enablement',
+          source: 'Givens Estates Cerner Training + Excel Departmental Guides',
+          summary: 'Turning repeated "how do I do this?" questions into intuitive onboarding checklists and accessible reference tools.',
+          bullets: [
+            'Trained dozens of staff members on Cerner EHR registration, patient rooming, and documentation workflows.',
+            'Built and maintained shared departmental resource guides in Excel so teams spend less time hunting for information.',
+            'Uses Excel PivotTables, formulas, and filtering to track workflow status and reconcile operational gaps.'
+          ]
+        },
+        synthesis: {
+          tag: 'Service Handoffs',
+          title: 'Structured Note-Taking & Synthesis',
+          source: 'Percepta (Jaguar Land Rover & Pew Research Center) + Ramey Estep',
+          summary: 'Capturing accurate, structured qualitative notes across tools and shifts so stakeholders never lose critical user context.',
+          bullets: [
+            'Managed end-to-end customer cases in enterprise CRM tools (Salesforce/Service Cloud ecosystems), coordinating internal handoffs.',
+            'Logged structured behavioral and incident observations in residential care for shift-to-shift continuity.',
+            'Supported research-adjacent communications on the Pew Research Center account with strict accuracy standards.'
+          ]
+        }
+      };
+
+      const alignmentPanel = document.getElementById('alignmentPanel');
+      const alignmentTabs = document.querySelectorAll('.alignment-tab');
+
+      function renderAlignment(key) {
+        const d = alignmentData[key];
+        alignmentPanel.innerHTML = `
+          <div class="animate-fade-in">
+            <div class="flex flex-wrap items-center gap-2 mb-3">
+              <span class="px-2.5 py-1 rounded-full bg-teal-50 dark:bg-teal-900/30 text-teal-800 dark:text-teal-300 text-xs font-semibold">${d.tag}</span>
+              <span class="text-xs font-medium text-slate-500 dark:text-slate-400">Source: ${d.source}</span>
+            </div>
+            <h3 class="font-display text-xl font-bold text-slate-900 dark:text-white">${d.title}</h3>
+            <p class="mt-2 text-sm sm:text-base text-[#475569] dark:text-slate-300">${d.summary}</p>
+            <ul class="mt-4 space-y-2 text-sm text-slate-700 dark:text-slate-300">
+              ${d.bullets.map(b => `<li class="flex items-start gap-2.5"><span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-teal-600 shrink-0"></span><span>${b}</span></li>`).join('')}
+            </ul>
+          </div>
+        `;
+      }
+
+      alignmentTabs.forEach(tab => {
+        tab.addEventListener('click', () => {
+          alignmentTabs.forEach(t => {
+            t.setAttribute('aria-selected', 'false');
+            t.className = 'alignment-tab shrink-0 px-4 py-2.5 rounded-xl text-sm font-semibold transition-all bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700';
+          });
+          tab.setAttribute('aria-selected', 'true');
+          tab.className = 'alignment-tab shrink-0 px-4 py-2.5 rounded-xl text-sm font-semibold transition-all bg-teal-700 text-white shadow-sm';
+          renderAlignment(tab.dataset.tab);
+        });
+      });
+
+      renderAlignment('onboarding');
+
+      /* ---------- 5. CASE STUDY FILTER PILLS ---------- */
+      const caseFilters = document.querySelectorAll('.case-filter');
+      const caseCards = document.querySelectorAll('.case-card');
+
+      caseFilters.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const filter = btn.dataset.filter;
+          caseFilters.forEach(b => {
+            b.className = 'case-filter px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:border-teal-600 transition-all';
+          });
+          btn.className = 'case-filter px-3.5 py-1.5 rounded-full text-xs font-semibold bg-teal-700 text-white shadow-sm transition-all';
+
+          caseCards.forEach(card => {
+            const match = filter === 'all' || card.dataset.category === filter;
+            card.classList.toggle('hidden', !match);
+          });
+        });
+      });
+
+      /* ---------- 6. TOOLKIT FILTER PILLS ---------- */
+      const tkFilters = document.querySelectorAll('.tk-filter');
+      const tkCards = document.querySelectorAll('.tk-card');
+
+      tkFilters.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const tk = btn.dataset.tk;
+          tkFilters.forEach(b => {
+            b.className = 'tk-filter px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 transition-all';
+          });
+          btn.className = 'tk-filter px-3 py-1.5 rounded-full text-xs font-semibold bg-teal-700 text-white shadow-sm transition-all';
+
+          tkCards.forEach(card => {
+            const match = tk === 'all' || card.dataset.tkGroup === tk;
+            card.classList.toggle('hidden', !match);
+          });
+        });
+      });
+
+      /* ---------- 7. EXPERIENCE ACCORDION ---------- */
+      document.querySelectorAll('.accordion-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const body = btn.nextElementSibling;
+          const icon = btn.querySelector('.accordion-icon');
+          body.classList.toggle('hidden');
+          icon.classList.toggle('rotate-180');
+        });
+      });
+
+      /* ---------- 8. CASE STUDY MODALS (WITH INTERACTIVE ARTIFACTS) ---------- */
+      const caseModal = document.getElementById('caseModal');
+      const modalBackdrop = document.getElementById('modalBackdrop');
+      const closeModalBtn = document.getElementById('closeModalBtn');
+      const closeModalFooterBtn = document.getElementById('closeModalFooterBtn');
+      const modalEyebrow = document.getElementById('modalEyebrow');
+      const modalTitle = document.getElementById('modalTitle');
+      const modalSubtitle = document.getElementById('modalSubtitle');
+      const modalBody = document.getElementById('modalBody');
+
+      const frictionLogRows = [
+        {
+          type: 'Workflow',
+          goal: 'Complete patient referral follow-up in Epic',
+          mode: 'Pending queue lacks clear ownership status after cross-clinic handoff',
+          severity: 'High / Frequent',
+          fix: 'Standardized status tagging & shared Excel escalation guide'
+        },
+        {
+          type: 'Copy',
+          goal: 'New staff registers & rooms resident in Cerner',
+          mode: 'Ambiguous field labels cause repeated entry errors during onboarding',
+          severity: 'Medium / Frequent',
+          fix: 'Hands-on training walkthrough & plain-language reference sheet'
+        },
+        {
+          type: 'IT Bug',
+          goal: 'Submit documentation via EHR flow sheet',
+          mode: 'Recurring system error interrupts save state with no recovery hint',
+          severity: 'High / Occasional',
+          fix: 'Structured IT ticket with exact reproduction steps for resolution'
+        },
+        {
+          type: 'Copy',
+          goal: 'Non-technical user troubleshoots Android failure',
+          mode: 'Technical error codes overwhelm users and stall self-resolution',
+          severity: 'Medium / Frequent',
+          fix: 'Translated step-by-step plain-language guidance & logged outcome'
+        }
+      ];
+
+      const handoffStages = [
+        {
+          step: '1',
+          title: 'Intake & Triage',
+          desc: 'Capture the user’s core issue, urgency, and privacy constraints on first contact.',
+          risk: 'Context Loss Risk: Unstructured notes force users to repeat sensitive details.'
+        },
+        {
+          step: '2',
+          title: 'Cross-Team Investigation',
+          desc: 'Coordinate internal departments using enterprise CRM/EHR records while maintaining ownership.',
+          risk: 'Context Loss Risk: Handoffs stall when next steps or owners aren’t tagged.'
+        },
+        {
+          step: '3',
+          title: 'Documentation & Tracking',
+          desc: 'Update status queues, behavioral observations, and follow-up dates across shifts.',
+          risk: 'Context Loss Risk: Inconsistent wording hides recurring patterns over time.'
+        },
+        {
+          step: '4',
+          title: 'Resolution & Follow-Up',
+          desc: 'Confirm completion with the user, log outcomes, and close the feedback loop.',
+          risk: 'Context Loss Risk: Skipping follow-up leaves silent drop-offs unmeasured.'
+        }
+      ];
+
+      function openCaseModal(id) {
+        if (id === 'case1') {
+          modalEyebrow.textContent = 'Case Study 01 • Research & Ethics';
+          modalTitle.textContent = 'Low-Barrier Care & Intake Ethics';
+          modalSubtitle.textContent = 'Community Health Coordinator (UK HealthCare, Feb 2025–Present) & Psychology Capstone';
+          modalBody.innerHTML = `
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div class="p-4 rounded-xl bg-teal-50 dark:bg-teal-900/20 border border-teal-200/70 dark:border-teal-800">
+                <p class="font-display text-xl font-bold text-teal-800 dark:text-teal-300">42% / 57%</p>
+                <p class="text-xs text-slate-600 dark:text-slate-300 mt-1">Higher anxiety &amp; depression likelihood among housing-unstable youth (NSCH)</p>
+              </div>
+              <div class="p-4 rounded-xl bg-teal-50 dark:bg-teal-900/20 border border-teal-200/70 dark:border-teal-800">
+                <p class="font-display text-xl font-bold text-teal-800 dark:text-teal-300">30%</p>
+                <p class="text-xs text-slate-600 dark:text-slate-300 mt-1">Low-income Illinois respondents with housing-linked mental health distress (BRFSS)</p>
+              </div>
+              <div class="p-4 rounded-xl bg-teal-50 dark:bg-teal-900/20 border border-teal-200/70 dark:border-teal-800">
+                <p class="font-display text-xl font-bold text-teal-800 dark:text-teal-300">5 Studies</p>
+                <p class="text-xs text-slate-600 dark:text-slate-300 mt-1">PRISMA review, BRFSS, NSCH &amp; SDOH synthesis via 5 Boolean queries</p>
+              </div>
+            </div>
+            <div>
+              <h4 class="font-display font-bold text-slate-900 dark:text-white mb-1.5">Focus &amp; Context</h4>
+              <p>Examined housing instability as a chronic stressor (HPA axis / allostatic load) alongside real-world SDOH screenings in Epic. Mapped how patient onboarding comprehension, consent clarity, and rural access gaps compound care barriers.</p>
+            </div>
+            <div>
+              <h4 class="font-display font-bold text-slate-900 dark:text-white mb-1.5">Ethical Safeguards &amp; Recommendations</h4>
+              <ul class="list-disc pl-5 space-y-1.5">
+                <li><strong>Decouple Voluntary Care:</strong> Ensure behavioral health opt-ins in Housing First / care programs never feel like a prerequisite to core services (mitigating perceived coercion).</li>
+                <li><strong>Plain-Language Consent:</strong> Use culturally sensitive, transparent informed consent flows for populations with trauma histories.</li>
+                <li><strong>Rural Access Parity:</strong> Pair in-person support with telehealth/mobile outreach and regular equity audits by race, geography, and income.</li>
+              </ul>
+            </div>
+            <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
+              <h4 class="font-display font-bold text-slate-900 dark:text-white mb-1">Next Step (Primary UXR)</h4>
+              <p class="text-xs sm:text-sm">Run semi-structured interviews with coordinators and patients, paired with a moderated think-aloud check on intake and consent questionnaires to validate where real-world friction occurs.</p>
+            </div>
+          `;
+        } else if (id === 'case2') {
+          modalEyebrow.textContent = 'Case Study 02 • Workflow & Usability';
+          modalTitle.textContent = 'Workflow Friction, Escalations & Enablement';
+          modalSubtitle.textContent = 'UK HealthCare (Epic IT Escalations) • Givens Estates (Cerner, 2021–2025) • AT&T Tier 3 (2015)';
+          modalBody.innerHTML = `
+            <div>
+              <h4 class="font-display font-bold text-slate-900 dark:text-white mb-1.5">Overview &amp; Impact</h4>
+              <p>Across hospital EHRs and Tier 3 Android technical support, I turned recurring escalations and queue bottlenecks into structured defect logs, trained dozens of staff on Cerner registration/rooming/documentation workflows, and built shared departmental Excel resource guides.</p>
+            </div>
+            <div>
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                <h4 class="font-display font-bold text-slate-900 dark:text-white">Interactive Anonymized Friction Log</h4>
+                <div class="flex flex-wrap gap-1.5" id="frictionFilters">
+                  <button data-ftype="All" class="f-btn px-2.5 py-1 rounded-full text-xs font-semibold bg-teal-700 text-white">All</button>
+                  <button data-ftype="Copy" class="f-btn px-2.5 py-1 rounded-full text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Copy</button>
+                  <button data-ftype="Workflow" class="f-btn px-2.5 py-1 rounded-full text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Workflow</button>
+                  <button data-ftype="IT Bug" class="f-btn px-2.5 py-1 rounded-full text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">IT Bug</button>
+                </div>
+              </div>
+              <div class="overflow-x-auto border border-slate-200 dark:border-slate-700 rounded-xl">
+                <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                  <thead>
+                    <tr class="bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border-b border-slate-200 dark:border-slate-700">
+                      <th class="p-3 font-semibold">Type</th>
+                      <th class="p-3 font-semibold">User Goal</th>
+                      <th class="p-3 font-semibold">Failure Mode</th>
+                      <th class="p-3 font-semibold">Severity</th>
+                      <th class="p-3 font-semibold">Proposed Fix</th>
+                    </tr>
+                  </thead>
+                  <tbody id="frictionTableBody" class="divide-y divide-slate-200 dark:divide-slate-800"></tbody>
+                </table>
+              </div>
+            </div>
+          `;
+          renderFrictionRows('All');
+          modalBody.querySelectorAll('.f-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+              modalBody.querySelectorAll('.f-btn').forEach(b => {
+                b.className = 'f-btn px-2.5 py-1 rounded-full text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300';
+              });
+              btn.className = 'f-btn px-2.5 py-1 rounded-full text-xs font-semibold bg-teal-700 text-white';
+              renderFrictionRows(btn.dataset.ftype);
+            });
+          });
+        } else if (id === 'case3') {
+          modalEyebrow.textContent = 'Case Study 03 • Service Handoffs';
+          modalTitle.textContent = 'Multi-Stakeholder Handoffs & Case Synthesis';
+          modalSubtitle.textContent = 'Percepta — JLR (2020–2021) & Pew Research (2016) • Ramey Estep (2019–2020)';
+          modalBody.innerHTML = `
+            <div>
+              <h4 class="font-display font-bold text-slate-900 dark:text-white mb-1.5">Overview</h4>
+              <p>Tracked end-to-end cases across enterprise CRM/ticketing systems, maintained shift-to-shift behavioral observation logs in residential care, and protected accuracy and privacy in research-adjacent customer communications.</p>
+            </div>
+            <div>
+              <h4 class="font-display font-bold text-slate-900 dark:text-white mb-3">Interactive 4-Stage End-to-End Case Handoff</h4>
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 mb-4" id="stepperBtns">
+                ${handoffStages.map((s, idx) => `
+                  <button type="button" data-step="${idx}"
+                    class="step-btn p-3 rounded-xl border text-left transition-all ${idx === 0 ? 'bg-teal-700 text-white border-teal-700 shadow-sm' : 'bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-teal-500'}">
+                    <span class="text-[11px] font-bold uppercase opacity-80">Stage ${s.step}</span>
+                    <p class="font-display font-bold text-xs sm:text-sm mt-0.5">${s.title}</p>
+                  </button>
+                `).join('')}
+              </div>
+              <div id="stepperDetail" class="p-4 sm:p-5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700"></div>
+            </div>
+          `;
+          renderStepDetail(0);
+          modalBody.querySelectorAll('.step-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+              const idx = Number(btn.dataset.step);
+              modalBody.querySelectorAll('.step-btn').forEach((b, i) => {
+                b.className = 'step-btn p-3 rounded-xl border text-left transition-all ' + (i === idx
+                  ? 'bg-teal-700 text-white border-teal-700 shadow-sm'
+                  : 'bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-teal-500');
+              });
+              renderStepDetail(idx);
+            });
+          });
+        }
+
+        caseModal.classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function renderFrictionRows(typeFilter) {
+        const tbody = document.getElementById('frictionTableBody');
+        if (!tbody) return;
+        const rows = typeFilter === 'All'
+          ? frictionLogRows
+          : frictionLogRows.filter(r => r.type === typeFilter);
+        tbody.innerHTML = rows.map(r => `
+          <tr class="hover:bg-slate-50/70 dark:hover:bg-slate-800/40">
+            <td class="p-3 whitespace-nowrap">
+              <span class="px-2 py-0.5 rounded bg-teal-50 dark:bg-teal-900/30 text-teal-800 dark:text-teal-300 text-xs font-semibold">${r.type}</span>
+            </td>
+            <td class="p-3 font-medium text-slate-900 dark:text-white">${r.goal}</td>
+            <td class="p-3">${r.mode}</td>
+            <td class="p-3 whitespace-nowrap">${r.severity}</td>
+            <td class="p-3">${r.fix}</td>
+          </tr>
+        `).join('');
+      }
+
+      function renderStepDetail(idx) {
+        const el = document.getElementById('stepperDetail');
+        if (!el) return;
+        const s = handoffStages[idx];
+        el.innerHTML = `
+          <p class="text-xs font-bold uppercase tracking-wider text-teal-700 dark:text-teal-400">Stage ${s.step} of 4</p>
+          <h5 class="font-display font-bold text-base text-slate-900 dark:text-white mt-1">${s.title}</h5>
+          <p class="mt-1.5 text-sm text-[#475569] dark:text-slate-300">${s.desc}</p>
+          <p class="mt-3 text-xs font-medium text-amber-800 dark:text-amber-300 bg-amber-50 dark:bg-amber-900/20 border border-amber-200 dark:border-amber-800 rounded-lg px-3 py-2">
+            ${s.risk}
+          </p>
+        `;
+      }
+
+      function closeModal() {
+        caseModal.classList.add('hidden');
+        document.body.style.overflow = '';
+      }
+
+      document.querySelectorAll('[data-open-modal]').forEach(btn => {
+        btn.addEventListener('click', () => openCaseModal(btn.dataset.openModal));
+      });
+      closeModalBtn.addEventListener('click', closeModal);
+      closeModalFooterBtn.addEventListener('click', closeModal);
+      modalBackdrop.addEventListener('click', closeModal);
+      document.addEventListener('keydown', e => {
+        if (e.key === 'Escape' && !caseModal.classList.contains('hidden')) closeModal();
+      });
+    })();
+  </script>
+</body>
+</html>
